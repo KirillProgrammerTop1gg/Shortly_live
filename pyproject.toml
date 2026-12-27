@@ -1,0 +1,36 @@
+[project]
+name = "shortly"
+version = "1.0.0"
+description = "Prompt compression for Ukrainian LLM requests: comparison and router"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.15.0",
+    "transformers>=5.27.1",
+    "tiktoken>=0.7.0",
+    "huggingface-hub>=0.20.0",
+    "nvidia-ml-py>=13.620.70",
+    "llmlingua>=0.2.2",
+    "sentencepiece>=0.2.3",
+    "sacremoses>=0.2.0",
+    "pymorphy3>=2.0.6",
+    "pymorphy3-dicts-uk>=2.4.1.1.1663094765",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "ruff>=0.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+extend-ignore = ["TRY004"]  # bad records are a ValueError for every check
